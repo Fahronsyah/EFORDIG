@@ -1,0 +1,2182 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-FORDIG - ATR/BPN</title>
+
+    <!-- Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      /* ========== VARIABLES ========== */
+      :root {
+        /* Colors */
+        --primary: #1a237e;
+        --primary-light: #283593;
+        --primary-dark: #0d1540;
+        --secondary: #ffc107;
+        --secondary-dark: #ff8f00;
+        --accent: #2979ff;
+        --dark: #121212;
+        --light: #f8f9fa;
+        --gray: #6c757d;
+        --gray-light: #e9ecef;
+        --success: #4caf50;
+        --warning: #ff9800;
+        --danger: #e53935;
+
+        /* Shadows */
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.15);
+        --shadow-dropdown: 0 10px 40px rgba(0, 0, 0, 0.2);
+
+        /* Transitions */
+        --transition: all 0.3s ease;
+
+        /* Border Radius */
+        --radius-sm: 8px;
+        --radius: 12px;
+        --radius-lg: 20px;
+        --radius-xl: 30px;
+
+        /* Spacing */
+        --space-xs: 5px;
+        --space-sm: 10px;
+        --space-md: 20px;
+        --space-lg: 30px;
+        --space-xl: 40px;
+        --space-xxl: 60px;
+      }
+
+      /* ========== RESET & BASE ========== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #f5f7ff 0%, #e8eaf6 100%);
+        color: var(--dark);
+        line-height: 1.6;
+        min-height: 100vh;
+        padding-top: 140px; /* Space for fixed header */
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 var(--space-md);
+      }
+
+      /* ========== MODAL STYLES ========== */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 2000;
+        overflow-y: auto;
+        backdrop-filter: blur(5px);
+      }
+
+      .modal.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background: white;
+        border-radius: var(--radius-lg);
+        width: 90%;
+        max-width: 700px;
+        max-height: 90vh;
+        overflow-y: auto;
+        box-shadow: var(--shadow-dropdown);
+        animation: modalSlideIn 0.3s ease;
+      }
+
+      @keyframes modalSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .modal-header {
+        padding: var(--space-lg);
+        border-bottom: 1px solid var(--gray-light);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--primary-dark) 100%
+        );
+        color: white;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      }
+
+      .modal-header h2 {
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      .modal-close {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+        transition: var(--transition);
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-close:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: rotate(90deg);
+      }
+
+      .modal-body {
+        padding: var(--space-xl);
+        line-height: 1.8;
+      }
+
+      .modal-body h3 {
+        color: var(--primary);
+        margin: var(--space-lg) 0 var(--space-sm);
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .modal-body p {
+        margin-bottom: var(--space-md);
+        color: var(--dark);
+      }
+
+      .modal-body ul {
+        margin-bottom: var(--space-md);
+        padding-left: var(--space-lg);
+      }
+
+      .modal-body li {
+        margin-bottom: var(--space-sm);
+      }
+
+      /* ========== HEADER ========== */
+      .header {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--primary-dark) 100%
+        );
+        color: white;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        border-bottom: 4px solid var(--secondary);
+      }
+
+      .header-container {
+        padding: 15px 0;
+      }
+
+      /* Header Top */
+      .header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 15px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        transition: var(--transition);
+      }
+
+      .logo:hover {
+        transform: translateY(-2px);
+      }
+
+      .logo-img {
+        height: 50px;
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+      }
+
+      .logo-text {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .logo-text strong {
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .logo-text span {
+        font-size: 13px;
+        opacity: 0.9;
+        font-weight: 400;
+      }
+
+      /* Search */
+      .search-container {
+        width: 450px;
+        position: relative;
+      }
+
+      .search-box {
+        width: 100%;
+        padding: 14px 22px;
+        border-radius: var(--radius-xl);
+        border: none;
+        outline: none;
+        font-size: 15px;
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+
+      .search-box:focus {
+        background: white;
+        box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.3);
+      }
+
+      .search-icon {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--gray);
+        font-size: 18px;
+      }
+
+      /* User Actions */
+      .user-actions {
+        display: flex;
+        align-items: center;
+        gap: var(--space-md);
+      }
+
+      /* FAQ & Bantuan di Header */
+      .header-help {
+        position: relative;
+      }
+
+      .btn-help {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 8px 16px;
+        border-radius: var(--radius);
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+      }
+
+      .btn-help:hover {
+        background: rgba(255, 255, 255, 0.2);
+        color: var(--secondary);
+      }
+
+      .btn-help i {
+        font-size: 16px;
+      }
+
+      .btn-help.active {
+        background: rgba(255, 255, 255, 0.2);
+        color: var(--secondary);
+      }
+
+      /* Dropdown Menu untuk FAQ & Bantuan di Header */
+      .help-dropdown {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        transform: translateY(10px);
+        width: 350px;
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-dropdown);
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+        z-index: 1000;
+        margin-top: 10px;
+        overflow: hidden;
+      }
+
+      .help-dropdown.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .help-dropdown::before {
+        content: "";
+        position: absolute;
+        top: -10px;
+        right: 20px;
+        width: 0;
+        height: 0;
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-bottom: 10px solid white;
+      }
+
+      .help-item {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        padding: 16px 20px;
+        color: var(--dark);
+        transition: var(--transition);
+        border-bottom: 1px solid var(--gray-light);
+      }
+
+      .help-item:last-child {
+        border-bottom: none;
+      }
+
+      .help-item:hover {
+        background: var(--gray-light);
+        color: var(--primary);
+      }
+
+      .help-item i {
+        width: 24px;
+        text-align: center;
+        font-size: 20px;
+      }
+
+      .help-item .item-text {
+        flex: 1;
+      }
+
+      .help-item .item-title {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 2px;
+      }
+
+      .help-item .item-desc {
+        font-size: 12px;
+        color: var(--gray);
+      }
+
+      /* Notification Dropdown */
+      .notification-wrapper {
+        position: relative;
+      }
+
+      .notification-icon {
+        position: relative;
+        font-size: 22px;
+        cursor: pointer;
+        color: white;
+        transition: var(--transition);
+      }
+
+      .notification-icon:hover {
+        color: var(--secondary);
+      }
+
+      .notification-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: var(--danger);
+        color: white;
+        font-size: 11px;
+        font-weight: 700;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .notification-dropdown {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        transform: translateY(10px);
+        width: 380px;
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-dropdown);
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--transition);
+        z-index: 1000;
+        margin-top: 10px;
+        overflow: hidden;
+      }
+
+      .notification-dropdown.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .notification-dropdown::before {
+        content: "";
+        position: absolute;
+        top: -10px;
+        right: 20px;
+        width: 0;
+        height: 0;
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-bottom: 10px solid white;
+      }
+
+      .notification-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--gray-light);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .notification-header h3 {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--dark);
+        margin: 0;
+      }
+
+      .mark-all-read {
+        background: none;
+        border: none;
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .mark-all-read:hover {
+        color: var(--primary);
+      }
+
+      .notification-list {
+        max-height: 400px;
+        overflow-y: auto;
+      }
+
+      .notification-item {
+        display: flex;
+        gap: var(--space-sm);
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--gray-light);
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .notification-item:hover {
+        background: rgba(0, 0, 0, 0.02);
+      }
+
+      .notification-item.unread {
+        background: rgba(41, 121, 255, 0.05);
+      }
+
+      .notification-item.unread::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 4px;
+        background: var(--accent);
+      }
+
+      .notification-icon-container {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .notification-icon-container.info {
+        background: rgba(41, 121, 255, 0.1);
+        color: var(--accent);
+      }
+
+      .notification-icon-container.success {
+        background: rgba(76, 175, 80, 0.1);
+        color: var(--success);
+      }
+
+      .notification-icon-container.warning {
+        background: rgba(255, 152, 0, 0.1);
+        color: var(--warning);
+      }
+
+      .notification-icon-container.danger {
+        background: rgba(229, 57, 53, 0.1);
+        color: var(--danger);
+      }
+
+      .notification-content {
+        flex: 1;
+      }
+
+      .notification-title {
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 4px;
+        color: var(--dark);
+      }
+
+      .notification-message {
+        font-size: 13px;
+        color: var(--gray);
+        margin-bottom: 6px;
+        line-height: 1.4;
+      }
+
+      .notification-time {
+        font-size: 11px;
+        color: var(--gray);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .notification-footer {
+        padding: 12px 20px;
+        text-align: center;
+        border-top: 1px solid var(--gray-light);
+      }
+
+      .view-all {
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 500;
+        transition: var(--transition);
+      }
+
+      .view-all:hover {
+        color: var(--primary);
+      }
+
+      /* Navigation */
+      .nav-bar {
+        background: rgba(0, 0, 0, 0.25);
+        padding: 15px 0;
+        backdrop-filter: blur(10px);
+        position: sticky;
+        top: 100px; /* Height of header-top */
+        z-index: 999;
+        transition: var(--transition);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+
+      .nav-item {
+        color: white;
+        text-align: center;
+        font-size: 15px;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 16px;
+        border-radius: var(--radius-sm);
+        position: relative;
+      }
+
+      .nav-item:hover,
+      .nav-item.active {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--secondary);
+      }
+
+      .nav-item::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 3px;
+        background: var(--secondary);
+        border-radius: 2px;
+        transition: var(--transition);
+      }
+
+      .nav-item:hover::after,
+      .nav-item.active::after {
+        width: 70%;
+      }
+
+      .nav-item i {
+        font-size: 22px;
+        margin-bottom: 2px;
+      }
+
+      /* ========== MAIN CONTENT ========== */
+      .main-container {
+        padding: var(--space-xl) 0;
+      }
+
+      /* Welcome Banner */
+      .welcome-banner {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--primary-light) 100%
+        );
+        border-radius: var(--radius-lg);
+        padding: var(--space-lg) var(--space-xl);
+        color: white;
+        margin-bottom: var(--space-xl);
+        box-shadow: var(--shadow);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .welcome-banner::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 0%,
+          transparent 70%
+        );
+      }
+
+      .welcome-text h1 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .welcome-text p {
+        opacity: 0.9;
+        font-size: 16px;
+      }
+
+      .stats {
+        display: flex;
+        gap: var(--space-lg);
+      }
+
+      .stat-item {
+        text-align: center;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 15px 20px;
+        border-radius: var(--radius);
+        backdrop-filter: blur(5px);
+      }
+
+      .stat-value {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--secondary);
+        display: block;
+      }
+
+      .stat-label {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+      /* Sections */
+      .section {
+        margin-bottom: var(--space-xxl);
+      }
+
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+      }
+
+      .section-title {
+        font-size: 24px;
+        font-weight: 700;
+        position: relative;
+        padding-left: 15px;
+        color: var(--primary);
+      }
+
+      .section-title::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 5px;
+        background: var(--secondary);
+        border-radius: 3px;
+      }
+
+      .section-link {
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: var(--transition);
+      }
+
+      .section-link:hover {
+        color: var(--accent);
+        gap: 12px;
+      }
+
+      /* Form Grid */
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: var(--space-lg);
+      }
+
+      .form-card {
+        background: white;
+        padding: 22px 18px;
+        border-radius: var(--radius);
+        text-align: center;
+        box-shadow: var(--shadow);
+        cursor: pointer;
+        transition: var(--transition);
+        border: 1px solid var(--gray-light);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .form-card::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--primary);
+        transform: scaleX(0);
+        transition: var(--transition);
+        transform-origin: left;
+      }
+
+      .form-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .form-card:hover::after {
+        transform: scaleX(1);
+      }
+
+      .form-card i {
+        font-size: 36px;
+        color: var(--primary);
+        transition: var(--transition);
+      }
+
+      .form-card:hover i {
+        color: var(--secondary);
+        transform: scale(1.1);
+      }
+
+      .form-card p {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
+      /* Announcement Grid */
+      .announcement-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-lg);
+      }
+
+      .ann-card {
+        background: white;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        cursor: pointer;
+        border: 1px solid var(--gray-light);
+      }
+
+      .ann-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .ann-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        transition: var(--transition);
+      }
+
+      .ann-card:hover .ann-image {
+        transform: scale(1.05);
+      }
+
+      .ann-content {
+        padding: 22px;
+      }
+
+      .ann-date {
+        font-size: 13px;
+        color: var(--gray);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .ann-title {
+        font-weight: 700;
+        font-size: 18px;
+        margin-bottom: 12px;
+        line-height: 1.4;
+        color: var(--dark);
+      }
+
+      .ann-excerpt {
+        font-size: 14px;
+        color: var(--gray);
+        line-height: 1.5;
+      }
+
+      /* ========== FOOTER ========== */
+      .footer {
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark) 0%,
+          var(--primary) 100%
+        );
+        color: white;
+        padding: var(--space-xxl) 0 var(--space-lg);
+        margin-top: var(--space-xxl);
+        border-top: 4px solid var(--secondary);
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-xxl);
+        margin-bottom: var(--space-xl);
+      }
+
+      .footer-section h3 {
+        color: var(--secondary);
+        margin-bottom: var(--space-md);
+        font-size: 22px;
+        font-weight: 700;
+        position: relative;
+        padding-bottom: var(--space-sm);
+      }
+
+      .footer-section h3::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background: var(--secondary);
+        border-radius: 2px;
+      }
+
+      .footer-section p {
+        margin-bottom: var(--space-md);
+        line-height: 1.7;
+        opacity: 0.9;
+      }
+
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+        margin-top: var(--space-md);
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 15px;
+      }
+
+      .contact-item i {
+        color: var(--secondary);
+        font-size: 18px;
+        width: 24px;
+      }
+
+      .maps-container {
+        margin-top: 25px;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .social-links {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+        margin-top: var(--space-sm);
+      }
+
+      .social-link {
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        transition: var(--transition);
+        padding: 12px 20px;
+        border-radius: var(--radius-sm);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .social-link:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: var(--secondary);
+        transform: translateX(5px);
+      }
+
+      .social-link i {
+        font-size: 22px;
+        width: 30px;
+      }
+
+      .footer-bottom {
+        padding-top: var(--space-lg);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        text-align: center;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.7);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: var(--space-lg);
+      }
+
+      .footer-links a {
+        color: rgba(255, 255, 255, 0.7);
+        transition: var(--transition);
+        cursor: pointer;
+      }
+
+      .footer-links a:hover {
+        color: var(--secondary);
+      }
+
+      /* ========== RESPONSIVE ========== */
+      @media (max-width: 1200px) {
+        .form-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+
+        .announcement-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .notification-dropdown {
+          width: 350px;
+        }
+      }
+
+      @media (max-width: 992px) {
+        .search-container {
+          width: 350px;
+        }
+
+        .nav-container {
+          gap: var(--space-md);
+        }
+
+        .form-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+
+        .welcome-banner {
+          flex-direction: column;
+          gap: var(--space-lg);
+          text-align: center;
+        }
+
+        .notification-dropdown {
+          width: 320px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        body {
+          padding-top: 180px; /* More space for stacked header on mobile */
+        }
+
+        .header-top {
+          flex-direction: column;
+          gap: var(--space-md);
+          align-items: flex-start;
+        }
+
+        .search-container {
+          width: 100%;
+        }
+
+        .user-actions {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .nav-container {
+          flex-wrap: wrap;
+          gap: var(--space-sm);
+          justify-content: flex-start;
+        }
+
+        .nav-item {
+          padding: 8px 12px;
+        }
+
+        .form-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .announcement-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-content {
+          grid-template-columns: 1fr;
+          gap: var(--space-xl);
+        }
+
+        .footer-bottom {
+          flex-direction: column;
+          gap: var(--space-sm);
+        }
+
+        .footer-links {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        /* Dropdown responsive */
+        .help-dropdown,
+        .notification-dropdown {
+          position: fixed;
+          top: auto;
+          right: 50%;
+          transform: translateX(50%) translateY(10px);
+          width: 90%;
+          max-width: 350px;
+        }
+
+        .help-dropdown::before,
+        .notification-dropdown::before {
+          right: 50%;
+          transform: translateX(50%);
+        }
+      }
+
+      @media (max-width: 576px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stats {
+          flex-direction: column;
+          gap: var(--space-sm);
+        }
+
+        .section-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: var(--space-sm);
+        }
+
+        .user-actions {
+          flex-wrap: wrap;
+        }
+
+        .header-help {
+          order: -1;
+          margin-bottom: var(--space-sm);
+        }
+
+        .notification-dropdown {
+          width: 95%;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- MODAL POPUP -->
+    <div id="privacyModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Kebijakan Privasi</h2>
+          <button class="modal-close" data-modal="privacyModal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <h3>1. Pengumpulan Data</h3>
+          <p>
+            Kami mengumpulkan data pribadi yang diperlukan untuk pelayanan
+            pertanahan, termasuk:
+          </p>
+          <ul>
+            <li>Nama lengkap dan identitas diri</li>
+            <li>Informasi kontak (email, telepon, alamat)</li>
+            <li>Data kepemilikan tanah dan properti</li>
+            <li>Dokumen legal yang diperlukan</li>
+          </ul>
+
+          <h3>2. Penggunaan Data</h3>
+          <p>Data yang dikumpulkan digunakan untuk:</p>
+          <ul>
+            <li>Verifikasi identitas dan kepemilikan</li>
+            <li>Proses pengajuan layanan pertanahan</li>
+            <li>Komunikasi terkait status pengajuan</li>
+            <li>Peningkatan kualitas layanan</li>
+          </ul>
+
+          <h3>3. Perlindungan Data</h3>
+          <p>
+            Kami menerapkan standar keamanan tinggi untuk melindungi data Anda:
+          </p>
+          <ul>
+            <li>Enkripsi data sensitif</li>
+            <li>Akses terbatas hanya untuk petugas berwenang</li>
+            <li>Audit keamanan berkala</li>
+            <li>Backup data rutin</li>
+          </ul>
+
+          <h3>4. Hak Pengguna</h3>
+          <p>Anda memiliki hak untuk:</p>
+          <ul>
+            <li>Mengakses data pribadi Anda</li>
+            <li>Memperbaiki data yang tidak akurat</li>
+            <li>Menghapus data sesuai peraturan yang berlaku</li>
+            <li>Mengajukan keluhan terkait pengelolaan data</li>
+          </ul>
+
+          <h3>5. Kontak</h3>
+          <p>
+            Untuk pertanyaan lebih lanjut mengenai kebijakan privasi, hubungi:
+          </p>
+          <p>Email: privacy@atrbpn.go.id</p>
+          <p>Telepon: (021) 739-3939 ext. 123</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="termsModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Syarat & Ketentuan</h2>
+          <button class="modal-close" data-modal="termsModal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <h3>1. Ketentuan Umum</h3>
+          <p>
+            Dengan menggunakan layanan ini, Anda menyetujui syarat dan ketentuan
+            berikut:
+          </p>
+          <ul>
+            <li>Anda wajib memberikan informasi yang akurat dan valid</li>
+            <li>Penggunaan sistem hanya untuk keperluan resmi</li>
+            <li>
+              Dilarang menyalahgunakan akses untuk tindakan melanggar hukum
+            </li>
+            <li>Kementerian berhak menangguhkan akun yang melanggar</li>
+          </ul>
+
+          <h3>2. Hak dan Kewajiban Pengguna</h3>
+          <p>Sebagai pengguna layanan, Anda berhak:</p>
+          <ul>
+            <li>Mengajukan permohonan layanan pertanahan</li>
+            <li>Memantau status pengajuan secara real-time</li>
+            <li>Menerima notifikasi terkait perkembangan</li>
+            <li>Mengunduh dokumen hasil proses</li>
+          </ul>
+
+          <p>Kewajiban pengguna:</p>
+          <ul>
+            <li>Menjaga kerahasiaan akun dan password</li>
+            <li>Melaporkan aktivitas mencurigakan</li>
+            <li>Mematuhi peraturan pertanahan yang berlaku</li>
+            <li>Membayar biaya layanan sesuai ketentuan</li>
+          </ul>
+
+          <h3>3. Layanan yang Disediakan</h3>
+          <p>Kami menyediakan layanan digital untuk:</p>
+          <ul>
+            <li>Pengajuan formulir pertanahan</li>
+            <li>Pelacakan status permohonan</li>
+            <li>Konsultasi online</li>
+            <li>Unduh dokumen dan sertifikat</li>
+            <li>Pembayaran online</li>
+          </ul>
+
+          <h3>4. Pembatasan Tanggung Jawab</h3>
+          <p>Kementerian tidak bertanggung jawab atas:</p>
+          <ul>
+            <li>Kesalahan data yang diinput pengguna</li>
+            <li>Gangguan teknis di luar kendali</li>
+            <li>Penyalahgunaan akun oleh pihak tidak berwenang</li>
+            <li>Keterlambatan akibat force majeure</li>
+          </ul>
+
+          <h3>5. Perubahan Ketentuan</h3>
+          <p>
+            Kami berhak mengubah syarat dan ketentuan sewaktu-waktu dengan
+            pemberitahuan sebelumnya melalui website atau email.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="accessibilityModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Aksesibilitas</h2>
+          <button class="modal-close" data-modal="accessibilityModal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="modal-body">
+          <h3>1. Komitmen Aksesibilitas</h3>
+          <p>
+            Kementerian ATR/BPN berkomitmen menyediakan pengalaman digital yang
+            dapat diakses oleh semua pengguna, termasuk penyandang disabilitas.
+          </p>
+
+          <h3>2. Fitur Aksesibilitas</h3>
+          <p>Website ini dilengkapi dengan fitur aksesibilitas berikut:</p>
+          <ul>
+            <li>
+              <strong>Navigasi Keyboard:</strong> Semua fungsi dapat diakses
+              menggunakan keyboard
+            </li>
+            <li>
+              <strong>Kontras Tinggi:</strong> Mode kontras tinggi untuk
+              penglihatan rendah
+            </li>
+            <li>
+              <strong>Ukuran Teks:</strong> Dapat disesuaikan sesuai kebutuhan
+            </li>
+            <li>
+              <strong>Deskripsi Gambar:</strong> Alt text untuk semua gambar
+              informatif
+            </li>
+            <li>
+              <strong>Struktur Semantik:</strong> Heading yang terstruktur untuk
+              screen reader
+            </li>
+          </ul>
+
+          <h3>3. Dukungan Teknologi Bantu</h3>
+          <p>Website kompatibel dengan:</p>
+          <ul>
+            <li>Screen reader (JAWS, NVDA, VoiceOver)</li>
+            <li>Pembaca layar bawaan browser</li>
+            <li>Software pembesaran teks</li>
+            <li>Perangkat input alternatif</li>
+          </ul>
+
+          <h3>4. Aksesibilitas Konten</h3>
+          <ul>
+            <li>Formulir dilengkapi label yang jelas</li>
+            <li>Error message yang informatif</li>
+            <li>Video dengan teks dan subtitle</li>
+            <li>Dokumen dalam format yang dapat diakses</li>
+          </ul>
+
+          <h3>5. Bantuan Aksesibilitas</h3>
+          <p>Jika mengalami kesulitan akses:</p>
+          <ul>
+            <li>Hubungi call center: 169</li>
+            <li>Email: aksesibilitas@atrbpn.go.id</li>
+            <li>Kunjungi kantor pelayanan terdekat</li>
+            <li>Gunakan fitur bantuan di website</li>
+          </ul>
+
+          <h3>6. Standar Kepatuhan</h3>
+          <p>Website ini memenuhi standar:</p>
+          <ul>
+            <li>WCAG 2.1 Level AA</li>
+            <li>Peraturan Pemerintah tentang Aksesibilitas</li>
+            <li>Standar Web Indonesia</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="container">
+        <div class="header-container">
+          <!-- Header Top -->
+          <div class="header-top">
+            <!-- Logo -->
+            <a href="#" class="logo">
+              <img
+                src="img/Logo_ATR_BPN.png"
+                alt="Logo ATR/BPN"
+                class="logo-img"
+              />
+              <div class="logo-text">
+                <strong>E-FORDIG ATR/BPN</strong>
+                <span>Formulir Layanan Pertanahan Terintegrasi</span>
+              </div>
+            </a>
+
+            <!-- Search -->
+            <div class="search-container">
+              <input
+                type="text"
+                class="search-box"
+                placeholder="Cari layanan, formulir, atau informasi..."
+              />
+              <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <!-- User Actions -->
+            <div class="user-actions">
+              <!-- FAQ & Bantuan di Header -->
+              <div class="header-help">
+                <button class="btn-help">
+                  <i class="fa-solid fa-person-circle-question"></i>
+                  FAQ & Bantuan
+                </button>
+                <!-- Dropdown Menu -->
+                <div class="help-dropdown">
+                  <div class="help-item">
+                    <i class="fab fa-whatsapp" style="color: #25d366"></i>
+                    <div class="item-text">
+                      <div class="item-title">WhatsApp</div>
+                      <div class="item-desc">Chat dengan customer service</div>
+                    </div>
+                  </div>
+                  <div class="help-item">
+                    <i class="fas fa-envelope" style="color: #ea4335"></i>
+                    <div class="item-text">
+                      <div class="item-title">Email</div>
+                      <div class="item-desc">Kirim pesan melalui email</div>
+                    </div>
+                  </div>
+                  <div class="help-item">
+                    <i class="fas fa-phone" style="color: #4285f4"></i>
+                    <div class="item-text">
+                      <div class="item-title">Telepon 169</div>
+                      <div class="item-desc">Hubungi call center kami</div>
+                    </div>
+                  </div>
+                  <div class="help-item">
+                    <i class="fas fa-user-friends" style="color: #34a853"></i>
+                    <div class="item-text">
+                      <div class="item-title">Tatap Muka</div>
+                      <div class="item-desc">Kunjungi kantor pelayanan</div>
+                    </div>
+                  </div>
+                  <div class="help-item">
+                    <i class="fas fa-video" style="color: #9c27b0"></i>
+                    <div class="item-text">
+                      <div class="item-title">Panggilan Video</div>
+                      <div class="item-desc">Konsultasi virtual</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Notification Dropdown -->
+              <div class="notification-wrapper">
+                <div class="notification-icon">
+                  <i class="fas fa-bell"></i>
+                  <span class="notification-badge">3</span>
+                </div>
+                <!-- Notification Dropdown Menu -->
+                <div class="notification-dropdown">
+                  <div class="notification-header">
+                    <h3>Notifikasi</h3>
+                    <button class="mark-all-read">Tandai semua terbaca</button>
+                  </div>
+                  <div class="notification-list">
+                    <!-- Unread Notification -->
+                    <div class="notification-item unread">
+                      <div class="notification-icon-container success">
+                        <i class="fas fa-check-circle"></i>
+                      </div>
+                      <div class="notification-content">
+                        <div class="notification-title">
+                          Pengajuan Disetujui
+                        </div>
+                        <div class="notification-message">
+                          Pengajuan formulir Hak Milik Satuan Rumah Susun Anda
+                          telah disetujui dan dapat diunduh.
+                        </div>
+                        <div class="notification-time">
+                          <i class="far fa-clock"></i>
+                          5 menit yang lalu
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Unread Notification -->
+                    <div class="notification-item unread">
+                      <div class="notification-icon-container info">
+                        <i class="fas fa-info-circle"></i>
+                      </div>
+                      <div class="notification-content">
+                        <div class="notification-title">Pengajuan Diproses</div>
+                        <div class="notification-message">
+                          Formulir Hak Tanggungan Anda sedang dalam tahap
+                          verifikasi oleh petugas.
+                        </div>
+                        <div class="notification-time">
+                          <i class="far fa-clock"></i>
+                          1 jam yang lalu
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Read Notification -->
+                    <div class="notification-item">
+                      <div class="notification-icon-container warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                      </div>
+                      <div class="notification-content">
+                        <div class="notification-title">Dokumen Diperlukan</div>
+                        <div class="notification-message">
+                          Formulir Pengukuran memerlukan dokumen tambahan.
+                          Silakan unggah dokumen yang diminta.
+                        </div>
+                        <div class="notification-time">
+                          <i class="far fa-clock"></i>
+                          Kemarin, 14:30
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Read Notification -->
+                    <div class="notification-item">
+                      <div class="notification-icon-container info">
+                        <i class="fas fa-calendar-alt"></i>
+                      </div>
+                      <div class="notification-content">
+                        <div class="notification-title">Janji Temu</div>
+                        <div class="notification-message">
+                          Anda memiliki janji temu untuk verifikasi dokumen
+                          besok pukul 10:00 WIB.
+                        </div>
+                        <div class="notification-time">
+                          <i class="far fa-clock"></i>
+                          2 hari yang lalu
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Read Notification -->
+                    <div class="notification-item">
+                      <div class="notification-icon-container info">
+                        <i class="fas fa-bullhorn"></i>
+                      </div>
+                      <div class="notification-content">
+                        <div class="notification-title">Pengumuman Baru</div>
+                        <div class="notification-message">
+                          Sistem akan mengalami pemeliharaan pada Minggu, 15
+                          Maret 2025 pukul 00:00-04:00 WIB.
+                        </div>
+                        <div class="notification-time">
+                          <i class="far fa-clock"></i>
+                          3 hari yang lalu
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="notification-footer">
+                    <a href="#" class="view-all">Lihat semua notifikasi</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="nav-bar">
+        <div class="container">
+          <div class="nav-container">
+            <div class="nav-item active">
+              <i class="fa-solid fa-house"></i>
+              Beranda
+            </div>
+            <div class="nav-item">
+              <i class="fa-solid fa-receipt"></i>
+              Formulir
+            </div>
+            <div class="nav-item">
+              <i class="fa-solid fa-bullhorn"></i>
+              Pengumuman
+            </div>
+            <div class="nav-item">
+              <i class="fa-solid fa-info-circle"></i>
+              Tentang
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+      <div class="container">
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+          <div class="welcome-text">
+            <h1>
+              Selamat Datang di E-FORDIG: Formulir Digital Untuk Permohonan
+              Layanan Pertanahan
+            </h1>
+            <p>
+              Akses semua formulir layanan pertanahan secara online dengan mudah
+              dan cepat
+            </p>
+          </div>
+          <div class="stats">
+            <div class="stat-item">
+              <span class="stat-value">24.5k</span>
+              <span class="stat-label">Layanan Diproses</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">98%</span>
+              <span class="stat-label">Kepuasan Pengguna</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">&lt;3 hari</span>
+              <span class="stat-label">Rata-rata Proses</span>
+            </div>
+          </div>
+        </section>
+        <!-- Formulir Section -->
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Formulir Layanan</h2>
+            <a href="#" class="section-link">
+              Lihat Semua Formulir
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+          <div class="form-grid">
+            <div class="form-card">
+              <i class="fa-solid fa-building"></i>
+              <p>Hak Milik Satuan Rumah Susun</p>
+            </div>
+            <div class="form-card">
+              <i class="fa-solid fa-file-contract"></i>
+              <p>Hak Tanggungan</p>
+            </div>
+            <div class="form-card">
+              <i class="fa-solid fa-circle-info"></i>
+              <p>Informasi</p>
+            </div>
+            <div class="form-card">
+              <i class="fa-solid fa-exchange"></i>
+              <p>Konversi</p>
+            </div>
+            <div class="form-card">
+              <i class="fa-solid fa-refresh"></i>
+              <p>Pembaruan Hak</p>
+            </div>
+            <div class="form-card">
+              <i class="fa-solid fa-handshake"></i>
+              <p>Pemberian Hak</p>
+            </div>
+            <div class="form-card">
+              <i class="fa-solid fa-certificate"></i>
+              <p>Penggantian Sertipikat</p>
+            </div>
+            <div class="form-card">
+              <i class="fa-solid fa-ruler"></i>
+              <p>Pengukuran</p>
+            </div>
+            <div class="form-card">
+              <i class="fa-solid fa-arrows-turn-right"></i>
+              <p>Peralihan Hak</p>
+            </div>
+            <div class="form-card">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+              <p>Perpanjangan Hak</p>
+            </div>
+            <div class="form-card">
+              <i class="fa-solid fa-pen-ruler"></i>
+              <p>Perubahan Hak</p>
+            </div>
+            <div class="form-card">
+              <i class="fa-solid fa-arrow-down-up-across-line"></i>
+              <p>Mutasi</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pengumuman Section -->
+        <section class="section">
+          <div class="section-header">
+            <h2 class="section-title">Berita & Pengumuman</h2>
+            <a href="#" class="section-link">
+              Arsip Berita
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+          <div class="announcement-grid">
+            <div class="ann-card">
+              <img
+                src="img/alihmedia.webp"
+                alt="Alih Media Sertipikat"
+                class="ann-image"
+              />
+              <div class="ann-content">
+                <div class="ann-date">
+                  <i class="far fa-calendar"></i>
+                  15 Maret 2025
+                </div>
+                <h3 class="ann-title">Tata Cara Alih Media Sertipikat</h3>
+                <p class="ann-excerpt">
+                  Pelajari langkah-langkah melakukan alih media sertipikat dari
+                  fisik ke elektronik melalui sistem kami.
+                </p>
+              </div>
+            </div>
+            <div class="ann-card">
+              <img
+                src="img/sertipikatElktronik.jpg"
+                alt="Cek Keaslian Sertipikat Elektronik"
+                class="ann-image"
+              />
+              <div class="ann-content">
+                <div class="ann-date">
+                  <i class="far fa-calendar"></i>
+                  10 Maret 2025
+                </div>
+                <h3 class="ann-title">
+                  Cara Cek Keaslian Sertipikat Elektronik
+                </h3>
+                <p class="ann-excerpt">
+                  Panduan lengkap untuk memverifikasi keaslian sertipikat
+                  elektronik Anda dalam 3 langkah mudah.
+                </p>
+              </div>
+            </div>
+            <div class="ann-card">
+              <img
+                src="img/haklama.jpeg"
+                alt="Alat Bukti Hak Lama Dinyatakan Tidak Berlaku"
+                class="ann-image"
+              />
+              <div class="ann-content">
+                <div class="ann-date">
+                  <i class="far fa-calendar"></i>
+                  5 Maret 2025
+                </div>
+                <h3 class="ann-title">
+                  Alat Bukti Hak Lama Dinyatakan Tidak Berlaku
+                </h3>
+                <p class="ann-excerpt">
+                  Peraturan terbaru mengenai alat bukti hak lama yang sudah
+                  tidak berlaku dan perlu diperbarui.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <!-- Address & Contact -->
+          <div class="footer-section">
+            <h3>Kementerian ATR/BPN</h3>
+            <p>
+              Jl. Sisingamangaraja No. 2, Kebayoran Baru, Jakarta Selatan, DKI
+              Jakarta 12110, Indonesia
+            </p>
+
+            <div class="contact-info">
+              <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>(021) 7393939</span>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>kontak@atrbpn.go.id</span>
+              </div>
+              <div class="contact-item">
+                <i class="fas fa-clock"></i>
+                <span>Senin - Jumat: 08:00 - 16:00 WIB</span>
+              </div>
+            </div>
+
+            <div class="maps-container">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.2556012371053!2d106.79936707473524!3d-6.227725593756325!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f157c6fb0b07%3A0x3ce12b445bdcdb15!2sKementerian%20Agraria%20dan%20Tata%20Ruang%2FBadan%20Pertanahan%20Nasional!5e0!3m2!1sid!2sid!4v1709450000000!5m2!1sid!2sid"
+                width="100%"
+                height="200"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                title="Lokasi Kementerian ATR/BPN"
+              ></iframe>
+            </div>
+          </div>
+
+          <!-- Social Media -->
+          <div class="footer-section">
+            <h3>Hubungi Kami</h3>
+            <div class="social-links">
+              <a
+                href="https://www.facebook.com/kementerianatrbpn"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+              >
+                <i class="fab fa-facebook"></i>
+                <span>Facebook: Kementerian ATR/BPN</span>
+              </a>
+              <a
+                href="https://www.instagram.com/kementerian.atrbpn"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+              >
+                <i class="fab fa-instagram"></i>
+                <span>Instagram: @kementerian.atrbpn</span>
+              </a>
+              <a
+                href="https://www.youtube.com/@KementerianATRBPN"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+              >
+                <i class="fab fa-youtube"></i>
+                <span>YouTube: Kementerian ATR/BPN</span>
+              </a>
+              <a
+                href="https://twitter.com/atrbpn"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-link"
+              >
+                <i class="fab fa-x-twitter"></i>
+                <span>Twitter: @atrbpn</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+          <div>
+            &copy; 2025 Kementerian Agraria dan Tata Ruang / Badan Pertanahan
+            Nasional. Hak Cipta Dilindungi.
+          </div>
+          <div class="footer-links">
+            <a href="#" id="privacyLink">Kebijakan Privasi</a>
+            <a href="#" id="termsLink">Syarat & Ketentuan</a>
+            <a href="https://bhumi.atrbpn.go.id/peta">Peta Situs</a>
+            <a href="#" id="accessibilityLink">Aksesibilitas</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // ========== MODAL FUNCTIONALITY ==========
+        const modalLinks = {
+          privacyLink: "privacyModal",
+          termsLink: "termsModal",
+          accessibilityLink: "accessibilityModal",
+        };
+
+        // Open modal when footer links are clicked
+        Object.keys(modalLinks).forEach((linkId) => {
+          const link = document.getElementById(linkId);
+          if (link) {
+            link.addEventListener("click", function (e) {
+              e.preventDefault();
+              const modalId = modalLinks[linkId];
+              const modal = document.getElementById(modalId);
+              if (modal) {
+                modal.classList.add("active");
+                document.body.style.overflow = "hidden";
+              }
+            });
+          }
+        });
+
+        // Close modal when close button is clicked
+        document.querySelectorAll(".modal-close").forEach((closeBtn) => {
+          closeBtn.addEventListener("click", function () {
+            const modalId = this.getAttribute("data-modal");
+            const modal = document.getElementById(modalId);
+            if (modal) {
+              modal.classList.remove("active");
+              document.body.style.overflow = "";
+            }
+          });
+        });
+
+        // Close modal when clicking outside
+        document.querySelectorAll(".modal").forEach((modal) => {
+          modal.addEventListener("click", function (e) {
+            if (e.target === this) {
+              this.classList.remove("active");
+              document.body.style.overflow = "";
+            }
+          });
+        });
+
+        // Close modal with Escape key
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            document.querySelectorAll(".modal.active").forEach((modal) => {
+              modal.classList.remove("active");
+              document.body.style.overflow = "";
+            });
+          }
+        });
+
+        // ========== FAQ DROPDOWN FUNCTIONALITY ==========
+        const helpBtn = document.querySelector(".btn-help");
+        const helpDropdown = document.querySelector(".help-dropdown");
+        const notificationIcon = document.querySelector(".notification-icon");
+        const notificationDropdown = document.querySelector(
+          ".notification-dropdown"
+        );
+
+        // Toggle FAQ dropdown on click
+        helpBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+
+          // Close notification dropdown if open
+          if (notificationDropdown.classList.contains("active")) {
+            notificationDropdown.classList.remove("active");
+            notificationIcon.classList.remove("active");
+          }
+
+          // Toggle FAQ dropdown
+          helpDropdown.classList.toggle("active");
+          this.classList.toggle("active");
+        });
+
+        // Toggle notification dropdown on click
+        notificationIcon.addEventListener("click", function (e) {
+          e.stopPropagation();
+
+          // Close FAQ dropdown if open
+          if (helpDropdown.classList.contains("active")) {
+            helpDropdown.classList.remove("active");
+            helpBtn.classList.remove("active");
+          }
+
+          // Toggle notification dropdown
+          notificationDropdown.classList.toggle("active");
+          this.classList.toggle("active");
+        });
+
+        // FAQ items click handler
+        const helpItems = document.querySelectorAll(".help-item");
+        helpItems.forEach((item) => {
+          item.addEventListener("click", function (e) {
+            e.stopPropagation();
+            const title = this.querySelector(".item-title").textContent;
+
+            // Show appropriate message based on help item
+            switch (title) {
+              case "WhatsApp":
+                alert(
+                  "Anda akan diarahkan ke WhatsApp Customer Service di nomor: +62 811-1234-567"
+                );
+                break;
+              case "Email":
+                alert("Silakan kirim email ke: helpdesk@atrbpn.go.id");
+                break;
+              case "Telepon 169":
+                alert(
+                  "Hubungi call center kami di nomor 169 (gratis dari telepon rumah)"
+                );
+                break;
+              case "Tatap Muka":
+                alert(
+                  "Silakan kunjungi kantor pelayanan terdekat. Lokasi dapat dilihat di peta website."
+                );
+                break;
+              case "Panggilan Video":
+                alert(
+                  "Untuk konsultasi virtual, silakan buat janji melalui sistem kami."
+                );
+                break;
+            }
+          });
+        });
+
+        // ========== NAVIGATION FUNCTIONALITY ==========
+        const navItems = document.querySelectorAll(".nav-item");
+
+        // Navigation items click handler
+        navItems.forEach((item) => {
+          item.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            // Remove active class from all items
+            navItems.forEach((i) => i.classList.remove("active"));
+
+            // Add active class to clicked item
+            this.classList.add("active");
+
+            const text = this.textContent.trim();
+
+            // Handle different navigation items
+            switch (text) {
+              case "Beranda":
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                break;
+              case "Formulir":
+                document
+                  .querySelector(".section:first-of-type")
+                  .scrollIntoView({ behavior: "smooth", block: "start" });
+                break;
+              case "Pengumuman":
+                document
+                  .querySelector(".section:last-of-type")
+                  .scrollIntoView({ behavior: "smooth", block: "start" });
+                break;
+              case "Tentang":
+                // Show about modal/message
+                alert(
+                  "E-FORDIG (Formulir Digital) adalah platform layanan pertanahan terintegrasi dari Kementerian ATR/BPN yang memungkinkan masyarakat untuk mengajukan berbagai formulir pertanahan secara online dengan mudah, cepat, dan praktis."
+                );
+                break;
+            }
+          });
+        });
+
+        // ========== SCROLL SPY FOR NAVIGATION ==========
+        const sections = document.querySelectorAll("section");
+        const navHeight = document.querySelector(".header").offsetHeight;
+
+        // Function to update active nav item based on scroll position
+        function updateActiveNav() {
+          let current = "";
+
+          sections.forEach((section) => {
+            const sectionTop = section.offsetTop - navHeight - 50;
+            const sectionHeight = section.clientHeight;
+            if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+              current = section.id;
+            }
+          });
+
+          // Update navigation based on scroll position
+          navItems.forEach((item) => {
+            item.classList.remove("active");
+            const text = item.textContent.trim();
+
+            // Map sections to navigation items
+            if (current === "formulir" && text === "Formulir") {
+              item.classList.add("active");
+            } else if (current === "pengumuman" && text === "Pengumuman") {
+              item.classList.add("active");
+            } else if (!current && text === "Beranda") {
+              item.classList.add("active");
+            }
+          });
+        }
+
+        // Add scroll event listener
+        window.addEventListener("scroll", updateActiveNav);
+
+        // ========== EXISTING FUNCTIONALITY ==========
+        // Card click effects
+        const cards = document.querySelectorAll(".form-card, .ann-card");
+        cards.forEach((card) => {
+          card.addEventListener("click", function () {
+            const formTitle = this.querySelector("p")?.textContent || "item";
+            alert(`Membuka detail: ${formTitle}`);
+          });
+        });
+
+        // Search box focus effect
+        const searchBox = document.querySelector(".search-box");
+        searchBox.addEventListener("focus", function () {
+          this.parentElement.style.transform = "scale(1.02)";
+        });
+
+        searchBox.addEventListener("blur", function () {
+          this.parentElement.style.transform = "";
+        });
+
+        // Search functionality
+        searchBox.addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            if (this.value.trim()) {
+              alert(`Mencari: ${this.value}`);
+              this.value = "";
+            }
+          }
+        });
+
+        // Notification functionality
+        const markAllReadBtn = document.querySelector(".mark-all-read");
+        const notificationItems =
+          document.querySelectorAll(".notification-item");
+        const notificationBadge = document.querySelector(".notification-badge");
+
+        // Mark all as read
+        markAllReadBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          notificationItems.forEach((item) => {
+            item.classList.remove("unread");
+          });
+          notificationBadge.textContent = "0";
+          notificationBadge.style.display = "none";
+
+          // Show feedback
+          const originalText = markAllReadBtn.textContent;
+          markAllReadBtn.textContent = "Semua telah dibaca!";
+          setTimeout(() => {
+            markAllReadBtn.textContent = originalText;
+          }, 2000);
+        });
+
+        // Notification item click
+        notificationItems.forEach((item) => {
+          item.addEventListener("click", function (e) {
+            e.stopPropagation();
+            if (this.classList.contains("unread")) {
+              this.classList.remove("unread");
+
+              // Update badge count
+              const unreadCount = document.querySelectorAll(
+                ".notification-item.unread"
+              ).length;
+              notificationBadge.textContent = unreadCount;
+              if (unreadCount === 0) {
+                notificationBadge.style.display = "none";
+              }
+            }
+
+            const title = this.querySelector(".notification-title").textContent;
+            alert(`Membuka notifikasi: ${title}`);
+          });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener("click", function (e) {
+          // Close FAQ dropdown
+          if (!e.target.closest(".header-help")) {
+            helpDropdown.classList.remove("active");
+            helpBtn.classList.remove("active");
+          }
+
+          // Close notification dropdown
+          if (!e.target.closest(".notification-wrapper")) {
+            notificationDropdown.classList.remove("active");
+            notificationIcon.classList.remove("active");
+          }
+        });
+
+        // Close dropdowns with Escape key
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            helpDropdown.classList.remove("active");
+            helpBtn.classList.remove("active");
+            notificationDropdown.classList.remove("active");
+            notificationIcon.classList.remove("active");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
